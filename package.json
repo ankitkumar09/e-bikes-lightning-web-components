@@ -29,11 +29,11 @@
             "sfdx-lwc-jest -- --bail --findRelatedTests --passWithNoTests"
         ]
     },
-    "author": "salesforce.com",
-    "license": "CC0-1.0",
+    "author": "Ankit Kumar <ankit.kr7073@gmail.com>",
+    "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/trailheadapps/ebikes-lwc"
+        "url": "git+https://github.com/ankitkumar/e-bikes-lightning-web-components"
     },
     "devDependencies": {
         "@babel/cli": "^7.28.6",

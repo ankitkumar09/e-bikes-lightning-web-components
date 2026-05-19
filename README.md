@@ -1,265 +1,225 @@
-# E-Bikes Lightning Web Components Sample Application
-
-[![CI](https://github.com/trailheadapps/ebikes-lwc/actions/workflows/ci.yml/badge.svg)](https://github.com/trailheadapps/ebikes-lwc/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/trailheadapps/ebikes-lwc/branch/main/graph/badge.svg)](https://codecov.io/gh/trailheadapps/ebikes-lwc)
+# E-Bikes Lightning Web Components Application
 
 ![ebikes-logo](ebikes-logo.png)
 
-E-Bikes is a sample application that demonstrates how to build applications with Lightning Web Components and integrate with Salesforce Experiences. E-Bikes is a fictitious electric bicycle manufacturer. The application helps E-Bikes manage their products and reseller orders using a rich user experience.
+**Author:** Ankit Kumar (ankit.kr7073@gmail.com)  
+**Version:** 1.0.0  
+**License:** MIT
 
-<div>
-    <img src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70,w_50/learn/projects/quick-start-ebikes-sample-app/a11bf85d136053cdb4745123c4d0ae61_badge.png" align="left" alt="Trailhead Badge"/>
-    Learn more about this app by completing the <a href="https://trailhead.salesforce.com/en/content/learn/projects/quick-start-ebikes-sample-app">Quick Start: Explore the E-Bikes Sample App</a> Trailhead project or by watching this <a href="https://www.youtube.com/watch?v=8iE-1q4N0P8&list=PLgIMQe2PKPSJcuCwM61dEc4jFG_jHqV2t&index=2">short presentation video</a>.
-    <br/>
-    <br/>
-</div>
+## About This Project
 
-> This sample application is designed to run on Salesforce Platform. If you want to experience Lightning Web Components on any platform, please visit https://lwc.dev, and try out our Lightning Web Components sample application [LWC Recipes OSS](https://github.com/trailheadapps/lwc-recipes-oss).
+E-Bikes is a comprehensive Salesforce Lightning Web Components application that demonstrates modern web development practices and Salesforce platform capabilities. This application helps manage electric bicycle products and reseller orders using a rich, interactive user experience.
 
-## Table of contents
+## Features
 
-- [Installing E-Bikes using a scratch org](#installing-e-bikes-using-a-scratch-org)
-- [Installing E-Bikes using a Developer Edition Org or a Trailhead Playground](#installing-e-bikes-using-a-developer-edition-org-or-a-trailhead-playground)
-- [Optional demo installation](#optional-demo-installation)
-    - [Pub Sub API demo](#pub-sub-api-demo)
-- [Optional tool installation](#optional-tool-installation)
-    - [Code formatting](#code-formatting)
-    - [Code linting](#code-linting)
-    - [Pre-commit hook](#pre-commit-hook)
-    - [Lightning Web Component tests](#lightning-web-component-tests)
-    - [UI tests with UTAM](#ui-tests)
-    - [Code Tours](#code-tours)
+- **Product Management**: Comprehensive product catalog with detailed specifications
+- **Order Management**: Streamlined order processing and tracking
+- **Lightning Web Components**: Modern, performant component architecture
+- **Experience Cloud Integration**: Public-facing website for customers
+- **Real-time Updates**: Platform Events and Change Data Capture integration
+- **Responsive Design**: Mobile-first, accessible user interface
+- **Test Coverage**: Comprehensive Jest tests for Lightning Web Components
+
+## Table of Contents
+
+- [Installing E-Bikes using a Scratch Org](#installing-e-bikes-using-a-scratch-org)
+- [Installing E-Bikes using a Developer Edition Org](#installing-e-bikes-using-a-developer-edition-org)
+- [Development Tools](#development-tools)
+- [Testing](#testing)
+- [Contributing](#contributing)
 
 ## Installing E-Bikes using a Scratch Org
 
-1. Set up your environment. Follow the steps in the [Quick Start: Lightning Web Components](https://trailhead.salesforce.com/content/learn/projects/quick-start-lightning-web-components/) Trailhead project. The steps include:
+1. **Set up your environment:**
     - Enable Dev Hub in your Trailhead Playground
     - Install Salesforce CLI
     - Install Visual Studio Code
-    - Install the Visual Studio Code Salesforce extensions, including the Lightning Web Components extension
+    - Install the Visual Studio Code Salesforce extensions
 
-1. If you haven't already done so, authorize your hub org and provide it with an alias (**myhuborg** in the command below):
-
-    ```
+1. **Authorize your hub org:**
+    ```bash
     sf org login web -d -a myhuborg
     ```
 
-1. Clone the repository:
-
+1. **Clone the repository:**
+    ```bash
+    git clone https://github.com/ankitkumar/e-bikes-lightning-web-components
+    cd e-bikes-lightning-web-components
     ```
-    git clone https://github.com/trailheadapps/ebikes-lwc
-    cd ebikes-lwc
-    ```
 
-1. Create a scratch org and provide it with an alias (**ebikes** in the command below):
-
-    ```
+1. **Create a scratch org:**
+    ```bash
     sf org create scratch -d -f config/project-scratch-def.json -a ebikes
     ```
 
-1. Push the app to your scratch org:
-
-    ```
+1. **Deploy the application:**
+    ```bash
     sf project deploy start
     ```
 
-1. Assign the **ebikes** permission set to the default user:
-
-    ```
+1. **Assign permission sets:**
+    ```bash
     sf org assign permset -n ebikes
-    ```
-
-1. Assign the **Walkthroughs** permission set to the default user:
-
-    ```
     sf org assign permset -n Walkthroughs
     ```
 
-1. Import sample data:
-
-    ```
+1. **Import sample data:**
+    ```bash
     sf data tree import -p ./data/sample-data-plan.json
     ```
 
-1. Publish the Experience Cloud site:
-
-    ```
+1. **Publish the Experience Cloud site:**
+    ```bash
     sf community publish -n E-Bikes
     ```
 
-1. Deploy metadata for the Experience Cloud guest user profile:
-
-    ```
+1. **Deploy guest user profile metadata:**
+    ```bash
     sf project deploy start --metadata-dir=guest-profile-metadata -w 10
     ```
 
-1. Open the scratch org:
-
-    ```
+1. **Open the org:**
+    ```bash
     sf org open
     ```
 
-1. In **Setup**, under **Themes and Branding**, activate the **Lightning Lite** theme.
+1. **Activate theme:** In Setup, under Themes and Branding, activate the **Lightning Lite** theme.
 
-1. In App Launcher, select the **E-Bikes** app.
+1. **Launch the app:** In App Launcher, select the **E-Bikes** app.
 
-## Installing E-Bikes using a Developer Edition Org or a Trailhead Playground
+## Installing E-Bikes using a Developer Edition Org
 
-Follow this set of instructions if you want to deploy the app to a more permanent environment than a Scratch org.
-This includes non source-tracked orgs such as a [free Developer Edition Org](https://developer.salesforce.com/signup) or a [Trailhead Playground](https://trailhead.salesforce.com/).
-
-Make sure to start from a brand-new environment to avoid conflicts with previous work you may have done.
-
-1. Clone this repository:
-
-    ```
-    git clone https://github.com/trailheadapps/ebikes-lwc
-    cd ebikes-lwc
+1. **Clone the repository:**
+    ```bash
+    git clone https://github.com/ankitkumar/e-bikes-lightning-web-components
+    cd e-bikes-lightning-web-components
     ```
 
-1. Authorize your Trailhead Playground or Developer org and provide it with an alias (**mydevorg** in the command below):
-
-    ```
+1. **Authorize your org:**
+    ```bash
     sf org login web -s -a mydevorg
     ```
 
-1. Enable Experiences with the following steps:
-    1. In your org, in **Setup**, select **Settings**, under **Digital Experiences**.
-    1. Click the **Enable Digital Experiences** checkbox
-    1. Click **Save** then **Ok**.
-    1. Navigate back to **Settings** in Setup.
-    1. Under **Experience Management Settings**, enable **Enable ExperienceBundle Metadata API**.
-    1. Click **Save**
+1. **Enable Experiences:**
+    - In Setup, select Settings under Digital Experiences
+    - Enable Digital Experiences
+    - Enable ExperienceBundle Metadata API
 
-1. Configure the Experience Cloud site metadata file with the following steps:
-    1. Edit the `force-app/main/default/sites/E_Bikes.site-meta.xml` file.
-    1. Replace the value between the `<siteAdmin>` tags with your Playground username.
-    1. Replace the value between the `<siteGuestRecordDefaultOwner>` tags with your Playground username.
-    1. Replace the value between the `<subdomain>` tags with your domain name (not the full URL).
-    1. Save the file.
+1. **Configure site metadata:**
+    - Edit `force-app/main/default/sites/E_Bikes.site-meta.xml`
+    - Update `<siteAdmin>` with your username
+    - Update `<siteGuestRecordDefaultOwner>` with your username
+    - Update `<subdomain>` with your domain name
 
-1. Remove the `Product` custom field from the `Case` object with the following steps:
-    1. In Setup, click the **Object Manager** tab.
-    1. Click on the **Case** object.
-    1. Click **Fields & Relationships**.
-    1. Locate the **Product** picklist field and click **Delete** from the row menu.
-    1. Confirm deletion by clicking **Delete**.
+1. **Remove conflicting fields:**
+    - In Object Manager, delete the Product picklist field from the Case object
 
-1. Deploy the App with these steps:
-    1. Run this command in a terminal to deploy the app.
+1. **Deploy the application:**
+    ```bash
+    sf project deploy start -d force-app
+    sf org assign permset -n ebikes
+    sf data tree import -p ./data/sample-data-plan.json
+    sf community publish -n E-Bikes
+    sf project deploy start --metadata-dir=guest-profile-metadata -w 10
+    ```
 
-        ```
-        sf project deploy start -d force-app
-        ```
+1. **Open and configure:**
+    ```bash
+    sf org open
+    ```
+    - Activate Lightning Lite theme in Setup
+    - Launch E-Bikes app from App Launcher
 
-    1. Assign the **ebikes** permission set to the default user.
+## Development Tools
 
-        ```
-        sf org assign permset -n ebikes
-        ```
+### Prerequisites
 
-    1. Import some sample data.
-
-        ```
-        sf data tree import -p ./data/sample-data-plan.json
-        ```
-
-    1. Publish the Experience Cloud site.
-
-        ```
-        sf community publish -n E-Bikes
-        ```
-
-    1. Deploy metadata for the Experience Cloud guest user profile:
-
-        ```
-        sf project deploy start --metadata-dir=guest-profile-metadata -w 10
-        ```
-
-    1. If your org isn't already open, open it now:
-
-        ```
-        sf org open
-        ```
-
-    1. In **Setup**, under **Themes and Branding**, activate the **Lightning Lite** theme.
-
-    1. In App Launcher, select the **E-Bikes** app.
-
-## Optional Demo Installation
-
-### Pub Sub API Demo
-
-After installing the E-Bikes Salesforce app, you can install an optional [ebikes-manufacturing](https://github.com/trailheadapps/ebikes-manufacturing) demo app. This demo is built with the Lightning Web Runtime and demonstrates the use of the Pub Sub API with Change Data Capture events and Platform Events.
-
-## Optional Tool Installation
-
-This repository contains several tools and scripts that are relevant if you want to integrate modern web development tooling to your Salesforce development processes, or to your continuous integration/continuous deployment processes.
-
-To benefit from these developer tools, you must:
-
-1. install a [Node.js LTS version](https://nodejs.org/en/)
-1. install the Node project dependencies with by running `npm install` in a terminal.
-
-For reference, the full list scripts and dependencies and can be found in [package.json](./package.json).
+Install Node.js LTS and project dependencies:
+```bash
+npm install
+```
 
 ### Code Formatting
 
-[Prettier](https://prettier.io/) is a code formatter used to ensure consistent formatting across your code base. The [.prettierignore](/.prettierignore) and [.prettierrc](/.prettierrc) files provided as part of this repository control the behavior of the Prettier formatter.
-
-> **Warning**
-> The current Apex Prettier plugin version requires that you install Java 11 or above.
-
-To run Prettier from the command line, run `npm run prettier`.
-
-To use Prettier with Visual Studio Code, install [this extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) from the Visual Studio Code Marketplace.
+Format code using Prettier:
+```bash
+npm run prettier
+```
 
 ### Code Linting
 
-[ESLint](https://eslint.org/) is a popular JavaScript linting tool used to identify stylistic errors and erroneous constructs. The [.eslintignore](/.eslintignore) file is provided as part of this repository to exclude specific files from the linting process in the context of Lightning Web Components development.
-
-To run ESLint from the command line, run `npm run lint`.
-
-To use ESLint with Visual Studio Code, install [this extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) from the Visual Studio Code Marketplace. The extension provides a code overlay that help you identify linting issues quickly.
+Run ESLint to check code quality:
+```bash
+npm run lint
+```
 
 ### Pre-commit Hook
 
-We use [Husky](https://github.com/typicode/husky) and [lint-staged](https://github.com/okonet/lint-staged) to set up a pre-commit hook that enforces code formatting and linting by running Prettier and ESLint every time you `git commit` changes.
+Husky automatically runs formatting and linting on commit.
 
-Prettier and ESLint will automatically run every time you commit changes. The commit will fail if linting errors are detected in your changes.
+## Testing
 
-### Lightning Web Component Tests
+### Unit Tests
 
-[Jest](https://jestjs.io/) is the testing library that we use to test our Lightning web components. More precisely, we use a [Jest wrapper library](https://github.com/salesforce/sfdx-lwc-jest) to run LWC tests. These tests are run on your local machine or in CI, not in Salesforce.
+Run Jest tests for Lightning Web Components:
+```bash
+npm test
+```
 
-To run LWC tests from the command line, run `npm test`.
+Watch mode for development:
+```bash
+npm run test:unit:watch
+```
+
+Generate coverage report:
+```bash
+npm run test:unit:coverage
+```
 
 ### UI Tests
 
-We use [UTAM](utam.dev) with [WebdriverIO](https://webdriver.io/) to run UI tests on our app. Read [this blog post](https://developer.salesforce.com/blogs/2022/05/run-end-to-end-tests-with-the-ui-test-automation-model-utam) for a quick overview of this technology.
+Run end-to-end tests with UTAM:
+```bash
+npm run test:ui:compile
+npm run test:ui:generate:login
+npm run test:ui
+```
 
-We run end-to-end tests on the Product Explorer page with `force-app/test/utam/page-explorer.spec.js`.
+## Project Structure
 
-Follow these steps to run the UI tests manually:
+```
+force-app/
+├── main/default/
+│   ├── applications/      # Custom applications
+│   ├── classes/           # Apex classes
+│   ├── experiences/       # Experience Cloud sites
+│   ├── lwc/              # Lightning Web Components
+│   ├── objects/          # Custom objects and fields
+│   ├── tabs/             # Custom tabs
+│   └── ...
+```
 
-1. Make sure that the Salesforce CLI is connected to an active org by running:
-    ```sh
-    sf org open
-    ```
-1. Compile the UTAM page objects with this command:
-    ```sh
-    npm run test:ui:compile
-    ```
-1. Prepare login information for your UI tests with this command:
-    ```sh
-    npm run test:ui:generate:login
-    ```
-1. Run UI tests with this command:
-    ```sh
-    npm run test:ui
-    ```
+## Key Components
 
-**Note:** if the test runner fails to open Chrome programmatically, update the `chromedriver` dependency to the latest version in `package.json` then, run `npm install` and `npm run test:ui` again.
+- **Product Management**: Product catalog, families, and specifications
+- **Order Processing**: Order creation, tracking, and management
+- **Customer Portal**: Experience Cloud site for customer interactions
+- **Analytics**: Product insights and order analytics
 
-### Code Tours
+## Contributing
 
-Code Tours are guided walkthroughs that will help you understand the app code better. To be able to run them, install the [CodeTour VSCode extension](https://marketplace.visualstudio.com/items?itemName=vsls-contrib.codetour).
+This is a personal project by Ankit Kumar. For questions or suggestions, please contact ankit.kr7073@gmail.com.
+
+## License
+
+MIT License - See LICENSE file for details
+
+## Author
+
+**Ankit Kumar**  
+Email: ankit.kr7073@gmail.com  
+GitHub: https://github.com/ankitkumar
+
+---
+
+Built with ❤️ using Salesforce Lightning Web Components
