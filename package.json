@@ -33,7 +33,7 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/ankitkumar/e-bikes-lightning-web-components"
+        "url": "git+https://github.com/ankitkumar09/e-bikes-lightning-web-components"
     },
     "devDependencies": {
         "@babel/cli": "^7.28.6",

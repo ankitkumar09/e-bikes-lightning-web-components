@@ -43,7 +43,7 @@ E-Bikes is a comprehensive Salesforce Lightning Web Components application that 
 
 1. **Clone the repository:**
     ```bash
-    git clone https://github.com/ankitkumar/e-bikes-lightning-web-components
+    git clone https://github.com/ankitkumar09/e-bikes-lightning-web-components
     cd e-bikes-lightning-web-components
     ```
 
